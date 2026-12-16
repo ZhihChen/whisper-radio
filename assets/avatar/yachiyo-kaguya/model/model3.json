@@ -1,0 +1,68 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "asset-0.moc3",
+    "Textures": [
+      "asset-1.png",
+      "asset-2.png"
+    ],
+    "Physics": "asset-3.physics3.json",
+    "DisplayInfo": "asset-4.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "tear_drop",
+        "File": "asset-5.exp3.json"
+      },
+      {
+        "Name": "narrow_eyes",
+        "File": "asset-6.exp3.json"
+      },
+      {
+        "Name": "tears",
+        "File": "asset-7.exp3.json"
+      },
+      {
+        "Name": "smile",
+        "File": "asset-8.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "asset-9.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "Greet": [
+        {
+          "File": "asset-10.motion3.json",
+          "FadeInTime": 0.4,
+          "FadeOutTime": 0.4
+        }
+      ],
+      "ReactError": [
+        {
+          "File": "asset-11.motion3.json",
+          "FadeInTime": 0.3,
+          "FadeOutTime": 0.3
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": []
+    }
+  ]
+}

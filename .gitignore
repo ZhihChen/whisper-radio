@@ -1,0 +1,29 @@
+# ---- 密钥与凭据：绝不入库（开源红线）----
+.env
+*.key
+provider.key
+*.pem
+.qa-auth.json
+auth.json
+
+# ---- 运行时数据（私人记忆原文、音频、状态）----
+data/
+*.mp3
+*.wav
+*.m4a
+*.opus
+
+# ---- 未获授权的其他角色资源（不入库）----
+assets/live2d/
+assets/vrm/
+*.vrm
+# 注意：已获授权的八千代 Live2D 形象（含 .moc3）位于 assets/avatar/，
+# 属于本仓库交付内容，必须入库；此处不再用 *.moc3 全局忽略规则。
+
+# ---- 缓存与Python ----
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+.DS_Store

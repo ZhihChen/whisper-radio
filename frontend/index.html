@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晚风电台 · Whisper Radio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Live2D 形象画布：铺在页面底层，加载失败时保持透明，由 CSS 唱片占位兜底 -->
+<canvas id="avatar-canvas" aria-hidden="true"></canvas>
+<div class="station">
+  <header class="station-head">
+    <div class="brand">
+      <span class="brand-mark">♫</span>
+      <div>
+        <h1>晚风电台</h1>
+        <p>音乐是一种生活</p>
+      </div>
+    </div>
+    <span class="status" id="radio-status">等你点一首</span>
+  </header>
+
+  <section class="now-playing">
+    <div class="disc" id="disc"><div class="disc-label">♫</div></div>
+    <div class="now-meta">
+      <div class="program-title" id="program-title">还没有节目</div>
+      <div class="segment-label" id="segment-label">发一段话，说说想听什么氛围</div>
+      <div class="caption" id="caption"></div>
+      <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <div class="progress">
+    <span class="time" id="time-now">0:00</span>
+    <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+    <span class="time" id="time-total">—</span>
+  </div>
+
+  <div class="controls">
+    <button id="prev" aria-label="上一段">⟨⟨</button>
+    <button id="play" class="primary" aria-label="播放">▶</button>
+    <button id="next" aria-label="下一段">⟩⟩</button>
+  </div>
+
+  <section class="queue">
+    <h2>本期节目单 <span id="seg-count"></span></h2>
+    <ol id="queue-list"><li class="empty">还没有节目，Agent 编排后会出现在这里</li></ol>
+  </section>
+
+  <p class="note" id="note"></p>
+</div>
+
+<audio id="audio"></audio>
+<script src="radio.js"></script>
+<script src="avatar.js"></script>
+</body>
+</html>

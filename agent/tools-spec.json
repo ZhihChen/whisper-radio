@@ -1,0 +1,78 @@
+{
+  "name": "whisper-radio",
+  "description": "晚风电台：Agent 通过这组工具实现找歌、排歌、编排节目与记忆。",
+  "system_prompt": "persona/host-persona.md",
+  "tools": [
+    {
+      "name": "music_search",
+      "description": "按关键词搜索 B站候选歌曲，返回 bvid/标题/作者/时长。点歌前先用它核对版本，上传者标题不能单独证明原唱。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "歌曲名、歌手或关键词" },
+          "count": { "type": "integer", "description": "候选数量 1-10", "default": 5 }
+        },
+        "required": ["query"]
+      },
+      "cli": "python tools/music_radio.py search {query} --count {count}"
+    },
+    {
+      "name": "music_play",
+      "description": "把一首歌设为当前曲目并清空队列，返回可点击的播放链接。用户明确点歌时用。",
+      "parameters": {
+        "type": "object",
+        "properties": { "query": { "type": "string", "description": "BV 号或准确曲名" } },
+        "required": ["query"]
+      },
+      "cli": "python tools/music_radio.py play {query}"
+    },
+    {
+      "name": "music_queue",
+      "description": "把一首歌加入待播队列。多首歌时第一首 play，其余 queue。",
+      "parameters": {
+        "type": "object",
+        "properties": { "query": { "type": "string" } },
+        "required": ["query"]
+      },
+      "cli": "python tools/music_radio.py queue {query}"
+    },
+    {
+      "name": "music_intro",
+      "description": "合成一段独立主持词（TTS 人声）排进队列。主持词与歌曲必须交错，不批量塞歌。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "description": "1-1500 字主持词" },
+          "voice": { "type": "string", "description": "可选 TTS 声音" }
+        },
+        "required": ["text"]
+      },
+      "cli": "python tools/music_radio.py intro {text}"
+    },
+    {
+      "name": "music_show",
+      "description": "发布一档完整节目。先写 JSON 节目单到文件，再调用；主持词与歌曲交替编排。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "manifest_path": { "type": "string", "description": "节目单 JSON 路径" },
+          "export": { "type": "boolean", "description": "是否另导出整期 MP3", "default": false }
+        },
+        "required": ["manifest_path"]
+      },
+      "cli": "python tools/music_radio.py show {manifest_path}"
+    },
+    {
+      "name": "music_status",
+      "description": "查看当前曲目、队列、播放进度和最近导出的整期音频。",
+      "parameters": { "type": "object", "properties": {} },
+      "cli": "python tools/music_radio.py status"
+    },
+    {
+      "name": "music_stop",
+      "description": "清理逻辑队列；用户已打开的网页需在页面暂停。",
+      "parameters": { "type": "object", "properties": {} },
+      "cli": "python tools/music_radio.py stop"
+    }
+  ]
+}

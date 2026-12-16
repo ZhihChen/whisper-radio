@@ -1,0 +1,17 @@
+# 后端
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.27
+anyio>=4.0
+Pillow>=10.0
+python-dotenv>=1.0
+
+# 语音合成（免费，作为默认 TTS）
+edge-tts>=6.1
+
+# Agent 示例框架可选（接你自己的模型时可按需安装）
+# openai>=1.0
+# langgraph>=0.0.20
+
+# 说明：B站 CLI（bili / bili-stream-url）、yt-dlp、ffmpeg 为外部可执行程序，
+# 需单独安装并把路径写入 .env，不通过 pip 管理。

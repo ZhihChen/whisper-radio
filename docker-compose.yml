@@ -1,0 +1,26 @@
+services:
+  provider:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: >
+      sh -c "pip install -r requirements.txt && python -m provider"
+    env_file: .env
+    ports:
+      - "18896:18896"
+    restart: unless-stopped
+
+  backend:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: >
+      sh -c "pip install -r requirements.txt && python -m backend.app"
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - provider
+    restart: unless-stopped

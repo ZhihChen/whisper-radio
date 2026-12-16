@@ -1,0 +1,11 @@
+# 统一文本换行，避免跨平台 diff 噪音
+* text=auto
+
+# 明确二进制资源，禁止换行转换（Live2D 资产必须保持字节一致）
+*.moc3    binary
+*.png     binary
+*.jpg     binary
+*.min.js  binary
+*.m4a     binary
+*.mp3     binary
+*.wav     binary
